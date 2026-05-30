@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aether — AI Productivity</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.0/dist/htmx.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    .glass { 
+      background: rgba(255,255,255,0.06); 
+      backdrop-filter: blur(20px); 
+      border: 1px solid rgba(255,255,255,0.1); 
+    }
+    .hero-bg { 
+      background: radial-gradient(at bottom center, rgba(139,92,246,0.35), transparent 70%); 
+    }
+    .shimmer-text {
+      background: linear-gradient(90deg, #fff 0%, #a855f7 50%, #fff 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 6s linear infinite;
+    }
+    @keyframes shimmer { 
+      0% { background-position: -200% 0; } 
+      100% { background-position: 200% 0; } 
+    }
+    .feature-card, .testimonial-card {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .feature-card:hover, .testimonial-card:hover {
+      transform: translateY(-15px);
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(to right, #8b5cf6, #3b82f6);
+      z-index: 100;
+    }
+  </style>
+</head>
+<body class="bg-[#0a0a0a] text-white">
+
+  <!-- Progress Bar -->
+  <div id="progress-bar" class="progress-bar w-0"></div>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full glass border-b border-white/10 z-50">
+    <div class="max-w-screen-2xl mx-auto px-8 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-2xl font-bold">A</div>
+        <span class="text-3xl font-semibold tracking-tighter">AETHER</span>
+      </div>
+      <div class="hidden md:flex gap-10 text-sm">
+        <a href="#features" class="hover:text-purple-400">Features</a>
+        <a href="#demo" class="hover:text-purple-400">Try AI</a>
+        <a href="#pricing" class="hover:text-purple-400">Pricing</a>
+      </div>
+      <button onclick="alert('Welcome to Aether ✨')" 
+              class="px-8 py-3 bg-white text-black font-semibold rounded-2xl hover:scale-105 transition-all">
+        Get Started
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="min-h-screen pt-28 hero-bg flex items-center relative">
+    <div class="max-w-screen-2xl mx-auto px-8 grid md:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-3xl px-6 py-2 text-sm mb-6">
+          <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+          Public Beta • May 2026
+        </div>
+        <h1 class="text-7xl md:text-8xl font-bold leading-none tracking-tighter">
+          Your mind,<br>
+          <span class="shimmer-text">supercharged</span>
+        </h1>
+        <p class="text-2xl text-gray-400 mt-6 max-w-lg">
+          The futuristic AI productivity assistant trusted by ambitious builders.
+        </p>
+        <button onclick="document.getElementById('demo').scrollIntoView({ behavior: 'smooth' })" 
+                class="mt-10 px-10 py-6 bg-gradient-to-r from-purple-600 to-blue-600 rounded-3xl text-xl font-semibold hover:brightness-110">
+          Try Aether Now
+        </button>
+      </div>
+
+      <div class="relative">
+        <div class="glass rounded-3xl p-6 shadow-2xl">
+          <div class="bg-[#1a1a1a] rounded-2xl p-8">
+            <h3 class="text-4xl font-bold">Good morning, Alex</h3>
+            <div id="focus-score" class="text-7xl font-bold bg-gradient-to-br from-purple-400 to-blue-400 bg-clip-text text-transparent mt-4">94</div>
+            <p class="text-emerald-400">Focus Score • +12% this week</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-24 bg-black/40">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <h2 class="text-5xl font-bold text-center mb-16">Built for those who ship</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="feature-card glass rounded-3xl p-10">
+          <div class="text-5xl mb-6">🧠</div>
+          <h3 class="text-2xl font-semibold mb-3">Contextual Intelligence</h3>
+          <p class="text-gray-400">Remembers everything. Understands your goals deeply.</p>
+        </div>
+        <div class="feature-card glass rounded-3xl p-10">
+          <div class="text-5xl mb-6">⚡</div>
+          <h3 class="text-2xl font-semibold mb-3">Flow State Engine</h3>
+          <p class="text-gray-400">Optimizes your focus in real time.</p>
+        </div>
+        <div class="feature-card glass rounded-3xl p-10">
+          <div class="text-5xl mb-6">🌐</div>
+          <h3 class="text-2xl font-semibold mb-3">Autonomous Agents</h3>
+          <p class="text-gray-400">Agents that work while you think.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live AI Demo -->
+  <section id="demo" class="py-24">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <h2 class="text-5xl font-bold text-center mb-16">Try Aether AI Live</h2>
+      <div class="max-w-2xl mx-auto glass rounded-3xl p-10">
+        <div class="text-center mb-8">
+          <p class="text-purple-400 font-medium">Ask anything • Get intelligent responses</p>
+        </div>
+        <input id="demo-input" type="text" 
+               onkeypress="if(event.key === 'Enter') runDemo()"
+               placeholder="E.g., Summarize my Q3 goals..." 
+               class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-5 focus:outline-none focus:border-purple-500">
+        <div id="demo-response" class="mt-6 min-h-[100px] text-gray-300"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="py-24 bg-black/40">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <h2 class="text-5xl font-bold text-center mb-16">Loved by Builders</h2>
+      <div id="testimonial-slider" class="max-w-3xl mx-auto text-center">
+        <!-- JS will fill this -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-24">
+    <div class="max-w-screen-2xl mx-auto px-8">
+      <h2 class="text-5xl font-bold text-center mb-16">Simple, powerful pricing</h2>
+      <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div class="glass rounded-3xl p-8">
+          <h3 class="text-xl text-purple-400">Starter</h3>
+          <div class="text-5xl font-bold my-6">$0</div>
+          <button class="w-full py-4 border border-white/30 rounded-2xl">Get Started</button>
+        </div>
+        <div class="glass rounded-3xl p-8 border border-purple-500 scale-105">
+          <h3 class="text-xl text-purple-400">Pro <span class="text-xs bg-purple-600 px-4 py-1 rounded-full">POPULAR</span></h3>
+          <div class="text-5xl font-bold my-6">$29<span class="text-base">/mo</span></div>
+          <button class="w-full py-4 bg-white text-black font-semibold rounded-2xl">Start Free Trial</button>
+        </div>
+        <div class="glass rounded-3xl p-8">
+          <h3 class="text-xl text-purple-400">Enterprise</h3>
+          <div class="text-5xl font-bold my-6">Custom</div>
+          <button class="w-full py-4 border border-white/30 rounded-2xl">Talk to Sales</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <div class="py-20 bg-black/60 text-center">
+    <div class="max-w-md mx-auto px-8">
+      <h3 class="text-2xl font-semibold mb-4">Stay ahead with Aether</h3>
+      <input id="email-input" type="email" placeholder="your@email.com" 
+             class="w-full px-6 py-4 bg-white/10 border border-white/20 rounded-2xl focus:outline-none">
+      <button onclick="subscribe()" 
+              class="mt-4 w-full py-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-2xl font-semibold">
+        Join the Waitlist
+      </button>
+      <p id="subscribe-msg" class="mt-4 text-sm text-emerald-400 hidden">Thank you! You're now on the list.</p>
+    </div>
+  </div>
+
+  <footer class="py-12 border-t border-white/10 text-center text-gray-500">
+    © 2026 Aether • Built for the ambitious
+  </footer>
+
+  <script>
+    // Progress Bar
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      document.getElementById("progress-bar").style.width = (winScroll / height) * 100 + "%";
+    });
+
+    // Live Focus Score
+    let score = 94;
+    setInterval(() => {
+      score = Math.min(99, Math.max(90, score + (Math.random() * 4 - 2)));
+      document.getElementById("focus-score").textContent = Math.round(score);
+    }, 3500);
+
+    // AI Demo
+    function runDemo() {
+      const input = document.getElementById('demo-input');
+      const responseDiv = document.getElementById('demo-response');
+      
+      if (!input.value.trim()) return;
+      
+      responseDiv.innerHTML = `<p class="text-purple-400">Thinking...</p>`;
+      
+      setTimeout(() => {
+        responseDiv.innerHTML = `
+          <p class="text-gray-300">"${input.value}"</p>
+          <p class="mt-4 text-emerald-400">→ I've added this to your priorities and created 3 subtasks for you.</p>
+        `;
+      }, 1200);
+      
+      input.value = '';
+    }
+
+    // Testimonial Carousel
+    const testimonials = [
+      { name: "Guillermo Rauch", role: "CEO, Vercel", text: "Aether changed how I run my company." },
+      { name: "Nat Friedman", role: "ex-CEO GitHub", text: "The best productivity tool I've used in years." },
+      { name: "Shaan Puri", role: "My First Million", text: "This is the future of work." }
+    ];
+
+    let currentTestimonial = 0;
+    function renderTestimonial() {
+      const container = document.getElementById('testimonial-slider');
+      const t = testimonials[currentTestimonial];
+      container.innerHTML = `
+        <div class="testimonial-card glass rounded-3xl p-10">
+          <p class="text-xl italic">"${t.text}"</p>
+          <div class="mt-8">
+            <p class="font-semibold">${t.name}</p>
+            <p class="text-sm text-gray-400">${t.role}</p>
+          </div>
+        </div>
+      `;
+    }
+    setInterval(() => {
+      currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+      renderTestimonial();
+    }, 5000);
+    renderTestimonial();
+
+    // Newsletter
+    function subscribe() {
+      const msg = document.getElementById('subscribe-msg');
+      msg.classList.remove('hidden');
+      setTimeout(() => msg.classList.add('hidden'), 4000);
+    }
+  </script>
+</body>
+</html>

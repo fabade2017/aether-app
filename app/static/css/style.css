@@ -1,0 +1,22 @@
+.glass {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-bg {
+  background: radial-gradient(at bottom center, rgba(139, 92, 246, 0.35), transparent 70%);
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, #fff 0%, #a855f7 50%, #fff 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
